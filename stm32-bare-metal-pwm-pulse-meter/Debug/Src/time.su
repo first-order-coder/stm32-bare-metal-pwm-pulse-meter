@@ -1,2 +1,0 @@
-../Src/time.c:16:6:generate_pwm_tim1	8	static
-../Src/time.c:98:6:tim3_input_capture_init	8	static

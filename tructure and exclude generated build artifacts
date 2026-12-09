@@ -1,0 +1,64 @@
+ .cproject                                          | 169 [32m++++[m
+ .gitignore                                         |  65 [32m+[m[31m-[m
+ .project                                           |  31 [32m+[m
+ .settings/com.st.stm32cube.ide.mcu.sfr.prefs       |   3 [32m+[m
+ .settings/com.st.stm32cube.ide.mcu.sfrview.prefs   |   2 [32m+[m
+ .settings/language.settings.xml                    |  25 [32m+[m
+ .settings/org.eclipse.cdt.core.prefs               |   6 [32m+[m
+ .settings/org.eclipse.core.resources.prefs         |   2 [32m+[m
+ ...Debug.launch => 17_pwm_pulse_meter Debug.launch | 180 [32m++[m[31m---[m
+ ...unch => 2_led_toggle_diiferent_pin Debug.launch | 178 [32m++[m[31m---[m
+ ...ebug.launch => 3_micro_servo_motor Debug.launch | 178 [32m++[m[31m---[m
+ ...ebug.launch => 4_using_header_file Debug.launch | 178 [32m++[m[31m---[m
+ ...o_bsrr Debug.launch => 5_gpio_bsrr Debug.launch | 178 [32m++[m[31m---[m
+ ...input Debug.launch => 6_gpio_input Debug.launch | 178 [32m++[m[31m---[m
+ .../Inc => Inc}/time.h                             |  16 [32m+[m[31m-[m
+ ...TM32F030R8TX_FLASH.ld => STM32F030R8TX_FLASH.ld |   0
+ .../Src => Src}/main.c                             |  66 [32m+[m[31m-[m
+ .../Src => Src}/syscalls.c                         |   0
+ .../Src => Src}/sysmem.c                           |   0
+ .../Src => Src}/time.c                             | 304 [32m++++[m[31m----[m
+ .../Startup => Startup}/startup_stm32f030r8tx.s    |   0
+ .../Debug/17_pwm_pulse_meter.elf                   | Bin [31m229636[m -> [32m0[m bytes
+ .../Debug/17_pwm_pulse_meter.list                  | 614 [31m---------------[m
+ .../Debug/17_pwm_pulse_meter.map                   | 851 [31m---------------------[m
+ .../Debug/2_led_toggle_diiferent_pin.elf           | Bin [31m31052[m -> [32m0[m bytes
+ .../Debug/2_led_toggle_diiferent_pin.list          | 308 [31m--------[m
+ .../Debug/2_led_toggle_diiferent_pin.map           | 781 [31m-------------------[m
+ .../Debug/3_micro_servo_motor.elf                  | Bin [31m31968[m -> [32m0[m bytes
+ .../Debug/3_micro_servo_motor.list                 | 528 [31m-------------[m
+ .../Debug/3_micro_servo_motor.map                  | 783 [31m-------------------[m
+ .../Debug/4_using_header_file.elf                  | Bin [31m225740[m -> [32m0[m bytes
+ .../Debug/4_using_header_file.list                 | 311 [31m--------[m
+ .../Debug/4_using_header_file.map                  | 793 [31m-------------------[m
+ .../Debug/5_gpio_bsrr.elf                          | Bin [31m225828[m -> [32m0[m bytes
+ .../Debug/5_gpio_bsrr.list                         | 330 [31m--------[m
+ .../Debug/5_gpio_bsrr.map                          | 793 [31m-------------------[m
+ .../Debug/6_gpio_input.elf                         | Bin [31m225804[m -> [32m0[m bytes
+ .../Debug/6_gpio_input.list                        | 344 [31m---------[m
+ .../Debug/6_gpio_input.map                         | 793 [31m-------------------[m
+ .../Debug/Src/main.cyclo                           |   1 [31m-[m
+ stm32-bare-metal-pwm-pulse-meter/Debug/Src/main.d  |  15 [31m-[m
+ stm32-bare-metal-pwm-pulse-meter/Debug/Src/main.o  | Bin [31m261072[m -> [32m0[m bytes
+ stm32-bare-metal-pwm-pulse-meter/Debug/Src/main.su |   1 [31m-[m
+ .../Debug/Src/subdir.mk                            |  36 [31m-[m
+ .../Debug/Src/syscalls.cyclo                       |  18 [31m-[m
+ .../Debug/Src/syscalls.d                           |   1 [31m-[m
+ .../Debug/Src/syscalls.o                           | Bin [31m83000[m -> [32m0[m bytes
+ .../Debug/Src/syscalls.su                          |  18 [31m-[m
+ .../Debug/Src/sysmem.cyclo                         |   1 [31m-[m
+ .../Debug/Src/sysmem.d                             |   1 [31m-[m
+ .../Debug/Src/sysmem.o                             | Bin [31m55592[m -> [32m0[m bytes
+ .../Debug/Src/sysmem.su                            |   1 [31m-[m
+ .../Debug/Src/time.cyclo                           |   2 [31m-[m
+ stm32-bare-metal-pwm-pulse-meter/Debug/Src/time.d  |  13 [31m-[m
+ stm32-bare-metal-pwm-pulse-meter/Debug/Src/time.o  | Bin [31m261924[m -> [32m0[m bytes
+ stm32-bare-metal-pwm-pulse-meter/Debug/Src/time.su |   2 [31m-[m
+ .../Debug/Startup/startup_stm32f030r8tx.d          |   1 [31m-[m
+ .../Debug/Startup/startup_stm32f030r8tx.o          | Bin [31m4568[m -> [32m0[m bytes
+ .../Debug/Startup/subdir.mk                        |  27 [31m-[m
+ stm32-bare-metal-pwm-pulse-meter/Debug/makefile    |  93 [31m---[m
+ .../Debug/objects.list                             |   5 [31m-[m
+ stm32-bare-metal-pwm-pulse-meter/Debug/objects.mk  |   9 [31m-[m
+ stm32-bare-metal-pwm-pulse-meter/Debug/sources.mk  |  27 [31m-[m
+ 63 files changed, 983 insertions(+), 8277 deletions(-)

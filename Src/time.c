@@ -13,6 +13,18 @@
 #define APB1_TIM3EN	(1U<<1)
 #define CCMR1_CC2S	(3U<<8)
 
+#define SR_CC2IF	(1U<<2)
+#define SR_CC1IF	(1U<<1)
+
+volatile uint32_t rising_edge_count = 0;
+volatile uint16_t captured_timestamp;
+
+volatile uint32_t falling_edge_count = 0;
+volatile uint32_t falling_timestamp;
+
+volatile uint16_t period;
+volatile uint16_t high_time_us;
+
 void generate_pwm_tim1(void)
 {
 	//Enable the clock for GPIOA
@@ -64,7 +76,7 @@ void generate_pwm_tim1(void)
 
 	//Then set the value of CCR3, which contains the value that the timer will continuosly compares against its current
 	//counter value (CNT)
-	TIM1->CCR3 = 1500U; //so the high time is 1.5 ms
+	TIM1->CCR3 = 2000U; //so the high time is 1.5 ms
 	/*This is what happens inside
 	 * if (TIM1->CNT < TIM1->CCR3)
 	{
@@ -120,7 +132,7 @@ void tim3_input_capture_init(void)
 	//Disable CH2 before configuring CC2S
 	TIM3->CCER &= ~(1U << 4);
 
-	//Configuring CH2 to capture risingedges
+	//Configuring CH2 to capture risingedges //CC2S reigster
 	//Now that CC2S has been configured as input so the TIM3_CH2 receives the PWM signal through PA7
 	TIM3->CCMR1 = (TIM3->CCMR1 & ~(3U << 8)) | (1U << 8);
 
@@ -145,6 +157,79 @@ void tim3_input_capture_init(void)
 	//Start the TIM3 counter
 	TIM3->CR1 |= (1U<<0);
 
+	/*we use TIM3_CH2 for rising edge detection and we use TIM3_CH1 for falling edge detection*/
+	/*We disable CH1 because STM32 timer hardware only allows the CC1S field to be modified hen the channel is diabled*/
+	/*CC1E = 0 defensive programming to ensure CH1 is disabled before configuration*/
+
+	/*Disable CH1: CC1E = 0*/
+	//Stop channel 1 from capturing signals
+	TIM3->CCER &= ~(1U<<0);
+
+	/*Select the input Sources: CC1S = 10; Capture CH1 falling edge*/
+	//Earlier we set CH2 to capture Rising edge via TI2
+	//Now we set CH1 to capture Falling edges via TI2; but they both are from PA7;
+	/*This is the internal Signal Routing inside TIM3*/
+	TIM3->CCMR1 = (TIM3->CCMR1 & ~(3U<<0)) | (1U<<1); //careful when using 2U vs 3U for masking
+
+	/*Configure edge polarity: CC1P = 1, CC1NP = 0*/
+	TIM3->CCER = (TIM3->CCER & ~((1U<<3) | (1U<<1))) | (1U<<1);
+
+	/*Enable CH1: CC1E = 1*/
+	TIM3->CCER |= (1U<<0);
+
+	/*Enable TIM3 interrupts*/
+	/*Step 1: Configure DIER; DMA/Interrupt Enable Register*/
+	//This register determines which timer eventss are allowed to generate interrupt or DMA requests
+	TIM3->DIER |= (1U<<2);
+	TIM3->DIER |= (1U<<1);
+
+	/*Step 2: Enable TIM3 in NVIC: Netsted Vectored Interrupt Controller*/
+	NVIC_EnableIRQ(TIM3_IRQn);
+}
+
+enum CaptureState
+{
+	WAIT_FIRST_RISING,
+	WAIT_FALLING,
+	WAIT_NEXT_RISING
+};
+
+static enum CaptureState capture_state = WAIT_FIRST_RISING;
+static uint16_t first_rising;
+static uint16_t falling;
+
+//Stage 2: Creating the interrupt handler
+void TIM3_IRQHandler(void)
+{
+	if(TIM3->SR & SR_CC2IF){ //check whether CH2 captured an edge
+		captured_timestamp = TIM3->CCR2;
+
+		if(capture_state == WAIT_FIRST_RISING)
+		{
+			first_rising = captured_timestamp;
+			capture_state = WAIT_FALLING;
+		}
+
+		else if(capture_state == WAIT_NEXT_RISING)
+		{
+			period = (uint16_t)(captured_timestamp - first_rising);
+			high_time_us = (uint16_t)(falling - first_rising);
+			first_rising = captured_timestamp;
+			capture_state = WAIT_FALLING;
+		}
+		rising_edge_count++;
+	}
+
+	if(TIM3->SR & SR_CC1IF){
+		falling_timestamp = TIM3->CCR1;
+
+		if(capture_state == WAIT_FALLING)
+		{
+			falling = falling_timestamp;
+			capture_state = WAIT_NEXT_RISING;
+		}
+		falling_edge_count++;
+	}
 }
 
 

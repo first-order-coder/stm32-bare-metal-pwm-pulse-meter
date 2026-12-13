@@ -1,8 +1,10 @@
 #include "stm32f030x8.h"
+#include "uart.h"
 
 /* We use TIM1_CH3 on PA10 to generate a pulse every 20 ms starting with a 1.5 ms High time*/
 
 #define GPIOAEN		(1U<<17)
+#define USART2EN	(1U<<17)
 #define APB2_TIM1EN	(1U<<11)
 #define CCMR2_CC3S	(3U<<0)
 
@@ -22,8 +24,8 @@ volatile uint16_t captured_timestamp;
 volatile uint32_t falling_edge_count = 0;
 volatile uint32_t falling_timestamp;
 
-volatile uint16_t period;
-volatile uint16_t high_time_us;
+extern volatile uint16_t period = 0U;
+extern volatile uint16_t high_time_us = 0U;
 
 void generate_pwm_tim1(void)
 {
@@ -231,7 +233,6 @@ void TIM3_IRQHandler(void)
 		falling_edge_count++;
 	}
 }
-
 
 
 
